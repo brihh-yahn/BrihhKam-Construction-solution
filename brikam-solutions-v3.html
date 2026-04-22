@@ -381,7 +381,7 @@ footer{background:var(--deep);border-top:1px solid rgba(255,255,255,.06);padding
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
       <div class="trust-pill">
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        48hr Nairobi Delivery
+        24hr Nairobi Delivery
       </div>
       <div class="trust-pill">
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -438,7 +438,7 @@ footer{background:var(--deep);border-top:1px solid rgba(255,255,255,.06);padding
       <div class="sr-label">CONTRACTORS & DEVELOPERS</div>
       <div class="sr-title">Get A Quote Fast</div>
       <p style="font-size:.85rem;color:var(--ghost);margin-top:12px;line-height:1.7;max-width:500px;margin-left:auto;margin-right:auto">
-        Tell us what you need and we'll send you a competitive price within 2 hours — via WhatsApp or Email, your choice.
+        Tell us what you need and we'll send you a competitive price within 1 hours — via WhatsApp or Email, your choice.
       </p>
     </div>
     <div class="quote-box">
@@ -642,7 +642,7 @@ footer{background:var(--deep);border-top:1px solid rgba(255,255,255,.06);padding
           <option value="plumbing">Plumbing &amp; Sanitary</option>
           <option value="flooring">Flooring &amp; Tiles</option>
           <option value="hardware">Hardware &amp; Accessories</option>
-          <option value="pods">POD Units</option>
+          <option value="plumbing">Plumbing </option>
         </select>
       </div>
       <div class="fg"><label class="fi-label">Unit *</label><input class="fi" type="text" id="nUnit" placeholder="pcs / ltrs / kg / ft / boxes"/></div>
@@ -835,7 +835,7 @@ function getCatSVG(cat, size=28, color=null){
       <line x1="3" y1="14" x2="6" y2="14" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
       <line x1="22" y1="14" x2="25" y2="14" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
     </svg>`,
-    pods:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    plumbing:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="4" y="12" width="20" height="13" rx="2" fill="${c}" opacity=".7"/>
       <path d="M4 12 L14 4 L24 12" fill="${c}" opacity=".4" stroke="${c}" stroke-width="1.5"/>
       <rect x="10" y="17" width="8" height="8" rx="1" fill="${c}" opacity=".3"/>
@@ -872,11 +872,11 @@ const catNames={
   discs:'Cutting & Grinding',fasteners:'Fasteners & Fixings',paints:'Paints & Coatings',
   timber:'Timber',roofing:'Roofing & Mabati',electrical:'Electrical & Lighting',
   gypsum:'Gypsum & Plaster',plumbing:'Plumbing & Sanitary',flooring:'Flooring & Tiles',
-  hardware:'Hardware & Accessories',pods:'POD Units'
+  hardware:'Hardware & Accessories',plumbing:'POD Units'
 };
 
 // ─── ADMIN PIN ───
-const ADMIN_PIN = '1234';
+const ADMIN_PIN = '7220';
 let pinEntry = '';
 
 function showAdminEntry(){
@@ -1018,8 +1018,8 @@ let products = [
   // HARDWARE & ACCESSORIES
   {id:73, name:'PU Foam', cat:'hardware', unit:'pcs', price:1300, stock:4, img:'', spec:'Expanding Polyurethane Foam'},
   {id:74, name:'Internal Doors', cat:'hardware', unit:'pcs', price:15000, stock:50, img:'', spec:'Flush Interior Door'},
-  // PODS
-  {id:75, name:'POD CONFERENCE – Wall Set', cat:'pods', unit:'set', price:1362342, stock:1, img:'', spec:'Full Conference POD Wall Package'},
+  // PLUMBING
+  {id:75, name:'BIO DIGESTOR', cat:'PLUMBING', unit:'set', price:1362342, stock:1, img:'', spec:'Full Conference POD Wall Package'},
   {id:76, name:'POD TWO Compact – Wall Set', cat:'pods', unit:'set', price:1954900, stock:1, img:'', spec:'Full Compact POD Wall Package'},
   {id:77, name:'POD Accessories Set', cat:'pods', unit:'set', price:1200000, stock:1, img:'', spec:'Complete POD Accessories Package'},
 ];

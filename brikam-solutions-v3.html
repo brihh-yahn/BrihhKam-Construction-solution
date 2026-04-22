@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BriKam Solutions – Build Strong. Power Bright.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#020008;--deep:#060014;--base:#0C001F;--panel:#120028;--card:#180034;--lift:#200040;
+  --cyan:#00E5FF;--volt:#AAFF00;--amber:#FF9500;--rose:#FF2D6B;--ghost:#8892AA;
+  --silver:#C8D8F0;--white:#F0F4FF;
+  --font-head:'Bebas Neue',sans-serif;
+  --font-body:'Outfit',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--ink);color:var(--silver);overflow-x:hidden}
+
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+
+/* ── UTILS ── */
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+.section-pad{padding:80px 0;position:relative;z-index:1}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.18),transparent)}
+.sr-label{font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.sr-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.6rem);color:var(--white);letter-spacing:1px;line-height:1}
+
+/* ── NAVBAR ── */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(2,0,8,.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(0,229,255,.1);transition:background .3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--font-head);font-size:1.6rem;letter-spacing:2px;
+  background:linear-gradient(135deg,var(--cyan),#7B2FFF);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;flex-shrink:0}
+.logo svg{flex-shrink:0}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--ghost);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-search{background:rgba(255,255,255,.05);border:1px solid rgba(0,229,255,.12);border-radius:8px;
+  padding:7px 14px;color:var(--silver);font-family:var(--font-body);font-size:.8rem;
+  outline:none;width:180px;transition:all .3s}
+.nav-search:focus{border-color:var(--cyan);width:240px}
+.nav-icon{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;
+  padding:8px;cursor:pointer;color:var(--ghost);transition:all .2s;display:flex;align-items:center;justify-content:center;position:relative}
+.nav-icon:hover{border-color:var(--cyan);color:var(--cyan)}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--amber);color:#000;
+  font-size:.6rem;font-weight:700;width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-body)}
+@media(max-width:860px){.nav-links{display:none}.nav-search{display:none}}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(123,47,255,.3),transparent 70%),
+             radial-gradient(ellipse 40% 40% at 85% 60%,rgba(0,229,255,.12),transparent),
+             var(--ink);overflow:hidden;position:relative}
+.float-el{position:absolute;animation:bobble 7s ease-in-out infinite;
+  pointer-events:none;opacity:.55;filter:drop-shadow(0 0 20px rgba(0,229,255,.3))}
+@keyframes bobble{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-20px) rotate(4deg)}}
+.hero-tag{font-family:var(--font-head);font-size:clamp(3.2rem,10vw,7.5rem);
+  line-height:.95;letter-spacing:2px;color:var(--white)}
+.hero-tag .cyan{color:var(--cyan);text-shadow:0 0 40px rgba(0,229,255,.5)}
+.hero-tag .volt{color:var(--volt);text-shadow:0 0 40px rgba(170,255,0,.4)}
+.trust-pill{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);border-radius:40px;
+  padding:6px 14px;font-size:.73rem;font-weight:500;color:var(--silver)}
+.trust-pill svg{width:13px;height:13px;flex-shrink:0}
+.btn-p{background:linear-gradient(135deg,var(--cyan),#7B2FFF);color:#fff;
+  font-family:var(--font-head);font-size:1.1rem;letter-spacing:1px;
+  padding:14px 36px;border-radius:10px;border:none;cursor:pointer;
+  transition:all .3s;box-shadow:0 0 30px rgba(0,229,255,.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,229,255,.4)}
+.btn-o{background:transparent;border:1px solid rgba(0,229,255,.35);color:var(--cyan);
+  font-family:var(--font-head);font-size:1.1rem;letter-spacing:1px;
+  padding:14px 36px;border-radius:10px;cursor:pointer;transition:all .3s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(0,229,255,.08);transform:translateY(-3px)}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cat-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;
+  padding:20px 12px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,229,255,.05),transparent);opacity:0;transition:opacity .3s}
+.cat-card:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 36px rgba(0,229,255,.12)}
+.cat-card:hover::before{opacity:1}
+.cat-icon{width:54px;height:54px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.12);border-radius:12px;
+  transition:all .3s}
+.cat-card:hover .cat-icon{background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.25);
+  box-shadow:0 0 16px rgba(0,229,255,.15)}
+.cat-name{font-size:.76rem;font-weight:600;color:var(--white);line-height:1.3}
+
+/* ── PRODUCT CARDS ── */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.prod-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;
+  overflow:hidden;transition:all .3s;position:relative}
+.prod-card:hover{border-color:rgba(0,229,255,.3);transform:translateY(-4px);box-shadow:0 14px 44px rgba(0,229,255,.1)}
+.prod-thumb{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.prod-thumb-inner{width:70px;height:70px;display:flex;align-items:center;justify-content:center;
+  border-radius:16px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  animation:bobble-slow 6s ease-in-out infinite;
+  box-shadow:0 4px 20px rgba(0,0,0,.3)}
+@keyframes bobble-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.prod-thumb-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 80%,rgba(123,47,255,.18),transparent)}
+.prod-body{padding:14px}
+.prod-name{font-family:var(--font-body);font-weight:700;font-size:.84rem;color:var(--white);margin-bottom:3px;line-height:1.3}
+.prod-cat{font-size:.68rem;color:var(--ghost);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.prod-stock{font-size:.7rem;padding:2px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;margin-bottom:8px;font-weight:600}
+.in-stock{background:rgba(170,255,0,.1);color:var(--volt);border:1px solid rgba(170,255,0,.25)}
+.low-stock{background:rgba(255,149,0,.1);color:var(--amber);border:1px solid rgba(255,149,0,.25)}
+.out-stock{background:rgba(255,45,107,.1);color:var(--rose);border:1px solid rgba(255,45,107,.25)}
+.prod-price{font-family:var(--font-head);font-size:1.3rem;color:var(--cyan);letter-spacing:.5px}
+.prod-unit{font-size:.68rem;color:var(--ghost);font-family:var(--font-body)}
+.add-btn{width:100%;background:linear-gradient(135deg,var(--cyan),#7B2FFF);color:#fff;
+  font-family:var(--font-body);font-weight:700;font-size:.76rem;
+  padding:9px;border:none;border-radius:8px;cursor:pointer;margin-top:10px;
+  transition:all .3s;letter-spacing:.3px}
+.add-btn:hover{opacity:.85;transform:scale(1.02)}
+.add-btn:disabled{background:rgba(255,255,255,.08);color:var(--ghost);cursor:not-allowed;transform:none}
+
+/* filter btns */
+.flt-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:7px;
+  padding:6px 14px;font-family:var(--font-body);font-size:.74rem;font-weight:500;color:var(--ghost);
+  cursor:pointer;transition:all .2s;white-space:nowrap}
+.flt-btn:hover,.flt-btn.active{background:rgba(0,229,255,.1);border-color:var(--cyan);color:var(--cyan)}
+
+/* ── QUOTE SECTION ── */
+.quote-box{background:var(--panel);border:1px solid rgba(0,229,255,.15);border-radius:20px;padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:700px){.quote-box{grid-template-columns:1fr;padding:24px}}
+.quote-method{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;
+  padding:28px;text-align:center;transition:all .3s}
+.quote-method:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.q-icon{width:54px;height:54px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  border-radius:14px}
+.q-title{font-family:var(--font-head);font-size:1.4rem;color:var(--white);margin-bottom:8px;letter-spacing:1px}
+.q-desc{font-size:.8rem;color:var(--ghost);line-height:1.6;margin-bottom:20px}
+
+/* ── MODALS ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);
+  z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--panel);border:1px solid rgba(0,229,255,.18);border-radius:20px;
+  width:100%;max-width:500px;max-height:90vh;overflow-y:auto;padding:30px;
+  transform:translateY(16px) scale(.97);transition:all .3s;position:relative}
+.overlay.open .modal{transform:none}
+.modal-title{font-family:var(--font-head);font-size:1.6rem;color:var(--white);letter-spacing:1px;margin-bottom:6px}
+.modal-sub{font-size:.8rem;color:var(--ghost);margin-bottom:20px;line-height:1.6}
+.close-x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:5px 9px;
+  cursor:pointer;color:var(--ghost);transition:all .2s;font-size:1rem;line-height:1}
+.close-x:hover{color:var(--white);border-color:rgba(255,255,255,.3)}
+.fi{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:10px 14px;color:var(--silver);font-family:var(--font-body);
+  font-size:.84rem;outline:none;transition:border-color .2s;margin-top:5px}
+.fi:focus{border-color:var(--cyan)}
+.fi-label{font-size:.74rem;font-weight:500;color:var(--ghost);display:block}
+.fg{margin-bottom:14px}
+select.fi option{background:var(--panel)}
+textarea.fi{resize:vertical;min-height:80px}
+
+/* ── CART ── */
+.cart-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.ci-icon{width:36px;height:36px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.12)}
+.ci-name{font-size:.8rem;font-weight:600;color:var(--white);flex:1}
+.ci-price{font-size:.76rem;color:var(--cyan);font-family:var(--font-head);letter-spacing:.3px}
+.qty-c{display:flex;align-items:center;gap:6px}
+.qb{width:24px;height:24px;border-radius:5px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);color:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+.qb:hover{background:rgba(0,229,255,.15);border-color:var(--cyan)}
+
+/* ── ADMIN ── */
+#adminPage{display:none;min-height:100vh;background:var(--ink);padding-top:80px;position:relative;z-index:1}
+.admin-header{background:var(--deep);border-bottom:1px solid rgba(170,255,0,.15);padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.admin-logo{font-family:var(--font-head);font-size:1.4rem;letter-spacing:2px;
+  color:var(--volt);text-shadow:0 0 20px rgba(170,255,0,.3);display:flex;align-items:center;gap:8px}
+.admin-tab{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:7px;
+  padding:7px 16px;font-size:.76rem;font-weight:500;color:var(--ghost);cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:6px}
+.admin-tab:hover,.admin-tab.active{background:rgba(170,255,0,.1);border-color:var(--volt);color:var(--volt)}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:left;font-size:.68rem;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--ghost);padding:10px 14px;
+  border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.admin-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);
+  font-size:.8rem;vertical-align:middle}
+.admin-table tr:hover td{background:rgba(255,255,255,.02)}
+.edit-field{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:6px;padding:5px 9px;color:var(--white);font-family:var(--font-body);
+  font-size:.78rem;width:100%;outline:none;transition:border-color .2s}
+.edit-field:focus{border-color:var(--volt)}
+.save-row-btn{background:rgba(170,255,0,.12);border:1px solid rgba(170,255,0,.3);
+  color:var(--volt);border-radius:6px;padding:5px 12px;font-size:.72rem;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.save-row-btn:hover{background:rgba(170,255,0,.22)}
+.del-row-btn{background:rgba(255,45,107,.1);border:1px solid rgba(255,45,107,.25);
+  color:var(--rose);border-radius:6px;padding:5px 10px;font-size:.72rem;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.del-row-btn:hover{background:rgba(255,45,107,.2)}
+.stat-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px 24px}
+.stat-val{font-family:var(--font-head);font-size:2rem;letter-spacing:1px}
+
+/* admin product thumb */
+.admin-thumb{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.admin-img-preview{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.admin-img-input{display:flex;align-items:center;gap:8px}
+
+/* ── PIN ── */
+.pin-box{background:var(--panel);border:1px solid rgba(0,229,255,.2);border-radius:20px;
+  padding:40px 32px;max-width:340px;width:100%;text-align:center}
+.pin-dots{display:flex;justify-content:center;gap:10px;margin:24px 0}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,229,255,.3);transition:all .3s}
+.pin-dot.filled{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.5)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.pin-key{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  padding:16px;font-family:var(--font-head);font-size:1.4rem;color:var(--white);
+  cursor:pointer;transition:all .2s;letter-spacing:1px}
+.pin-key:hover{background:rgba(0,229,255,.12);border-color:var(--cyan);color:var(--cyan)}
+.pin-key.del{font-size:1rem;font-family:var(--font-body);color:var(--ghost)}
+.pin-err{color:var(--rose);font-size:.78rem;height:20px;margin-top:4px;transition:opacity .3s}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.toast{background:rgba(18,0,40,.96);border:1px solid rgba(0,229,255,.25);border-radius:10px;
+  padding:11px 18px;font-size:.8rem;font-weight:500;color:var(--white);
+  animation:tIn .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;max-width:300px}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+
+/* ── MPESA ── */
+.mpesa-ring{border:2px solid var(--volt);border-radius:16px;padding:20px;text-align:center;
+  animation:mGlow 2s ease-in-out infinite}
+@keyframes mGlow{0%,100%{box-shadow:0 0 12px rgba(170,255,0,.2)}50%{box-shadow:0 0 40px rgba(170,255,0,.5)}}
+
+/* ── FOOTER ── */
+footer{background:var(--deep);border-top:1px solid rgba(255,255,255,.06);padding:60px 0 28px;position:relative;z-index:1}
+.fl{color:var(--ghost);font-size:.78rem;text-decoration:none;display:block;margin-bottom:7px;transition:color .2s}
+.fl:hover{color:var(--cyan)}
+.pay-badge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;
+  padding:5px 11px;font-size:.7rem;font-weight:600;color:var(--silver);display:inline-flex;align-items:center;gap:6px}
+.pay-badge svg{width:14px;height:14px;flex-shrink:0}
+
+/* mobile menu */
+#mob-menu{position:fixed;top:0;right:-100%;width:270px;height:100vh;
+  background:rgba(6,0,20,.98);backdrop-filter:blur(30px);border-left:1px solid rgba(0,229,255,.1);
+  z-index:1500;transition:right .35s cubic-bezier(.4,0,.2,1);padding:78px 20px 40px;
+  display:flex;flex-direction:column;gap:6px}
+#mob-menu.open{right:0}
+.mob-link{display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:9px;color:var(--ghost);font-weight:500;
+  font-size:.88rem;text-decoration:none;transition:all .2s;border:1px solid transparent}
+.mob-link:hover{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.15);color:var(--cyan)}
+.mob-link svg{width:16px;height:16px;flex-shrink:0}
+#mob-bd{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1400;display:none}
+
+@media(max-width:600px){.section-pad{padding:50px 0}}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="nav-inner container" style="max-width:1280px;margin:0 auto">
+    <a href="#" class="logo" onclick="showSite()">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="2" y="10" width="18" height="3" rx="1" fill="url(#lg1)"/>
+        <rect x="7" y="2" width="3" height="18" rx="1" fill="url(#lg1)"/>
+        <rect x="12" y="2" width="3" height="18" rx="1" fill="url(#lg1)"/>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00E5FF"/><stop offset="1" stop-color="#7B2FFF"/>
+        </linearGradient></defs>
+      </svg>
+      BRIKAM
+    </a>
+    <div class="nav-links">
+      <a href="#cats">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#quote" style="color:var(--amber)">Get Quote</a>
+      <a href="#" onclick="showAdminEntry()" style="color:var(--ghost);font-size:.72rem">Admin</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <input class="nav-search" type="text" placeholder="Search products…" id="srch" oninput="doSearch(this.value)"/>
+      <button class="nav-icon" onclick="openCart()" title="Cart">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="badge" id="cBadge">0</span>
+      </button>
+      <button class="nav-icon" onclick="toggleMob()" title="Menu">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div id="mob-bd" onclick="closeMob()"></div>
+<div id="mob-menu">
+  <a href="#cats" class="mob-link" onclick="closeMob()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Categories
+  </a>
+  <a href="#products" class="mob-link" onclick="closeMob()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Products
+  </a>
+  <a href="#quote" class="mob-link" onclick="closeMob()" style="color:var(--amber)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Get Quote
+  </a>
+  <a href="#" onclick="closeMob();showAdminEntry()" class="mob-link" style="color:var(--ghost);font-size:.82rem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07M19.07 4.93l-1.41 1.41"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+    Admin Panel
+  </a>
+  <div style="margin-top:auto;border-top:1px solid rgba(255,255,255,.06);padding-top:16px;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--ghost)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +254 114 892 248
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--ghost)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Industrial Area, Nairobi
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CUSTOMER SITE ══════════ -->
+<div id="customerSite">
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <!-- Floating SVG elements instead of emojis -->
+  <div class="float-el" style="top:18%;left:6%;animation-delay:-1s">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect x="4" y="22" width="44" height="8" rx="2" fill="#00E5FF" opacity=".7"/><rect x="14" y="6" width="8" height="40" rx="2" fill="#00E5FF" opacity=".5"/><rect x="30" y="6" width="8" height="40" rx="2" fill="#00E5FF" opacity=".5"/></svg>
+  </div>
+  <div class="float-el" style="top:20%;left:87%;animation-delay:-3s">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M22 4 L40 40 H4 Z" fill="none" stroke="#AAFF00" stroke-width="2" opacity=".7"/><line x1="22" y1="4" x2="22" y2="40" stroke="#AAFF00" stroke-width="1.5" opacity=".5"/><line x1="4" y1="28" x2="40" y2="28" stroke="#AAFF00" stroke-width="1.5" opacity=".5"/></svg>
+  </div>
+  <div class="float-el" style="top:68%;left:5%;animation-delay:-5s">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#00E5FF" stroke-width="2" opacity=".6"/><circle cx="20" cy="20" r="8" stroke="#00E5FF" stroke-width="1.5" opacity=".4"/><line x1="4" y1="20" x2="36" y2="20" stroke="#00E5FF" stroke-width="1" opacity=".3"/><line x1="20" y1="4" x2="20" y2="36" stroke="#00E5FF" stroke-width="1" opacity=".3"/></svg>
+  </div>
+  <div class="float-el" style="top:70%;left:84%;animation-delay:-2s">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><rect x="8" y="8" width="30" height="30" rx="4" stroke="#7B2FFF" stroke-width="2" opacity=".6" fill="rgba(123,47,255,.08)"/><rect x="14" y="14" width="18" height="18" rx="2" stroke="#7B2FFF" stroke-width="1.5" opacity=".4"/><circle cx="23" cy="23" r="4" fill="#7B2FFF" opacity=".5"/></svg>
+  </div>
+  <div class="float-el" style="top:45%;left:80%;animation-delay:-4s">
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="M10 28 L19 8 L28 28" stroke="#FF9500" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="13" y1="22" x2="25" y2="22" stroke="#FF9500" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+  </div>
+
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);border-radius:40px;padding:5px 14px;font-size:.7rem;font-weight:600;color:var(--cyan);margin-bottom:24px;letter-spacing:1px">
+      <span style="width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:mGlow 1.5s infinite;display:inline-block"></span>
+      NAIROBI'S PREMIUM CONSTRUCTION STORE
+    </div>
+    <h1 class="hero-tag">
+      BUILD <span class="cyan">STRONG.</span><br/>
+      POWER <span class="volt">BRIGHT.</span>
+    </h1>
+    <p style="font-size:.95rem;color:var(--ghost);margin-top:18px;max-width:520px;line-height:1.75">
+      Kenya's most trusted source for structural steel, fibre cement, electrical fittings, flooring, hardware, and everything in between — sourced directly from Spinks Invest's factory stock.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <a href="#products" class="btn-p">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Shop Now
+      </a>
+      <a href="#quote" class="btn-o">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Get Quote
+      </a>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        48hr Nairobi Delivery
+      </div>
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        M-Pesa STK Push
+      </div>
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Direct Factory Stock
+      </div>
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        100% Genuine
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── CATEGORIES ── -->
+<section id="cats" class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="sr-label">BROWSE BY TYPE</div>
+      <div class="sr-title">Product Categories</div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── PRODUCTS ── -->
+<section id="products" class="section-pad">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:32px">
+      <div>
+        <div class="sr-label">FACTORY STOCK</div>
+        <div class="sr-title">All Products</div>
+      </div>
+      <div id="fltBar" style="display:flex;gap:7px;flex-wrap:wrap"></div>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:60px;color:var(--ghost)">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 12px;display:block;opacity:.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <div style="font-size:.9rem">No products found. Try a different search or category.</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── QUOTE SECTION ── -->
+<section id="quote" class="section-pad" style="background:radial-gradient(ellipse 60% 40% at 50% 100%,rgba(123,47,255,.1),transparent)">
+  <div class="container" style="max-width:800px">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="sr-label">CONTRACTORS & DEVELOPERS</div>
+      <div class="sr-title">Get A Quote Fast</div>
+      <p style="font-size:.85rem;color:var(--ghost);margin-top:12px;line-height:1.7;max-width:500px;margin-left:auto;margin-right:auto">
+        Tell us what you need and we'll send you a competitive price within 2 hours — via WhatsApp or Email, your choice.
+      </p>
+    </div>
+    <div class="quote-box">
+      <!-- WhatsApp -->
+      <div class="quote-method">
+        <div class="q-icon" style="background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.25);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="q-title">WhatsApp Quote</div>
+        <div class="q-desc">Fastest response. Fill in your needs and we'll open WhatsApp with a pre-filled message ready to send.</div>
+        <div class="fg"><label class="fi-label">Your Name</label><input class="fi" type="text" id="waName" placeholder="John Kamau"/></div>
+        <div class="fg"><label class="fi-label">Phone Number</label><input class="fi" type="tel" id="waPhone" placeholder="07XX XXX XXX"/></div>
+        <div class="fg"><label class="fi-label">Products / Materials Needed</label><textarea class="fi" id="waProducts" placeholder="e.g. 100x50x2mm steel sections x50, Mabati 28g x100 sheets…" style="min-height:90px"></textarea></div>
+        <div class="fg"><label class="fi-label">Delivery Location</label><input class="fi" type="text" id="waLocation" placeholder="e.g. Westlands, Nairobi"/></div>
+        <button class="btn-p" style="width:100%;margin-top:4px;font-size:.95rem;justify-content:center" onclick="sendWhatsApp()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Send via WhatsApp
+        </button>
+      </div>
+      <!-- Email -->
+      <div class="quote-method">
+        <div class="q-icon" style="background:rgba(255,149,0,.12);border:1px solid rgba(255,149,0,.25);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF9500" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="q-title">Email Quote</div>
+        <div class="q-desc">Prefer email? Fill in your details and we'll prepare a detailed quotation and send it to your inbox.</div>
+        <div class="fg"><label class="fi-label">Full Name / Company</label><input class="fi" type="text" id="emName" placeholder="Mwangi Contractors Ltd"/></div>
+        <div class="fg"><label class="fi-label">Email Address</label><input class="fi" type="email" id="emEmail" placeholder="you@company.co.ke"/></div>
+        <div class="fg"><label class="fi-label">Phone Number</label><input class="fi" type="tel" id="emPhone" placeholder="07XX XXX XXX"/></div>
+        <div class="fg"><label class="fi-label">Products / Materials Needed</label><textarea class="fi" id="emProducts" placeholder="e.g. 18mm marine ply x30, Gypsum boards 12mm x50…" style="min-height:90px"></textarea></div>
+        <div class="fg"><label class="fi-label">Quantity & Timeline</label><input class="fi" type="text" id="emTimeline" placeholder="e.g. Urgent – needed this week"/></div>
+        <button class="btn-p" style="width:100%;margin-top:4px;background:linear-gradient(135deg,#FF9500,#FF2D6B);font-size:.95rem;justify-content:center" onclick="sendEmail()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send Email Quote
+        </button>
+      </div>
+    </div>
+    <!-- Stats row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:32px;text-align:center">
+      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)" id="statProducts">0</div><div style="font-size:.74rem;color:var(--ghost);margin-top:4px">Products in Stock</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--volt)">48hr</div><div style="font-size:.74rem;color:var(--ghost);margin-top:4px">Nairobi Delivery</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--amber)">2hr</div><div style="font-size:.74rem;color:var(--ghost);margin-top:4px">Quote Response</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--rose)">47</div><div style="font-size:.74rem;color:var(--ghost);margin-top:4px">Counties Served</div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:36px;margin-bottom:40px">
+      <div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;letter-spacing:2px;background:linear-gradient(135deg,var(--cyan),#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px">BRIKAM SOLUTIONS</div>
+        <p style="font-size:.78rem;color:var(--ghost);line-height:1.7;max-width:220px">Direct from Spinks Invest factory stock. Build Strong. Power Bright. Delivered Fast.</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--ghost)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Industrial Area, Nairobi
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--ghost)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +254 114 892 248
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--ghost)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            brihhyahn1@gmail.com
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-weight:700;font-size:.82rem;color:var(--white);margin-bottom:14px">Shop</div>
+        <a href="#" onclick="filterProds('steel')" class="fl">Steel &amp; Structural</a>
+        <a href="#" onclick="filterProds('boards')" class="fl">Boards &amp; Ply</a>
+        <a href="#" onclick="filterProds('electrical')" class="fl">Electrical &amp; Lighting</a>
+        <a href="#" onclick="filterProds('gypsum')" class="fl">Gypsum &amp; Plaster</a>
+        <a href="#" onclick="filterProds('flooring')" class="fl">Flooring &amp; Tiles</a>
+        <a href="#" onclick="filterProds('pods')" class="fl">POD Units</a>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-weight:700;font-size:.82rem;color:var(--white);margin-bottom:14px">Company</div>
+        <a href="#" class="fl">About BriKam</a>
+        <a href="#quote" class="fl">Get a Quote</a>
+        <a href="#" class="fl">For Contractors</a>
+        <a href="#" class="fl">Track Order</a>
+        <a href="#" onclick="showAdminEntry()" class="fl">Admin Panel</a>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-weight:700;font-size:.82rem;color:var(--white);margin-bottom:14px">We Accept</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px">
+          <span class="pay-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>M-Pesa</span>
+          <span class="pay-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Visa</span>
+          <span class="pay-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Mastercard</span>
+          <span class="pay-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Bank Transfer</span>
+          <span class="pay-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div style="font-size:.72rem;color:var(--ghost)">© 2025 BriKam Solutions / Spinks Invest. All rights reserved.</div>
+      <div style="font-size:.72rem;color:var(--ghost)">Crafted for Kenyan builders</div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /customerSite -->
+
+<!-- ══════════ ADMIN SITE ══════════ -->
+<div id="adminPage">
+  <div class="admin-header">
+    <div>
+      <div class="admin-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        BRIKAM ADMIN
+      </div>
+      <div style="font-size:.7rem;color:var(--ghost);margin-top:2px">Spinks Invest — Product &amp; Price Manager</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="admin-tab active" id="tabDash" onclick="adminTab('dash')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="admin-tab" id="tabProds" onclick="adminTab('prods')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Products
+      </button>
+      <button class="admin-tab" id="tabAdd" onclick="adminTab('add')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Product
+      </button>
+      <button class="admin-tab" onclick="showSite()" style="border-color:rgba(255,45,107,.3);color:var(--rose)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Customer Site
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashPanel" class="container section-pad">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:36px">
+      <div class="stat-card"><div class="stat-val" style="color:var(--cyan)" id="aStat1">0</div><div style="font-size:.72rem;color:var(--ghost);margin-top:4px">Total Products</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--volt)" id="aStat2">0</div><div style="font-size:.72rem;color:var(--ghost);margin-top:4px">In Stock</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--amber)" id="aStat3">0</div><div style="font-size:.72rem;color:var(--ghost);margin-top:4px">Low Stock</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--rose)" id="aStat4">0</div><div style="font-size:.72rem;color:var(--ghost);margin-top:4px">Out of Stock</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--cyan);font-size:1.4rem" id="aStat5">KSh 0</div><div style="font-size:.72rem;color:var(--ghost);margin-top:4px">Total Stock Value</div></div>
+    </div>
+    <div style="background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:24px">
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:700;color:var(--white);margin-bottom:16px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Low &amp; Out of Stock Items
+      </div>
+      <div id="alertsList"></div>
+    </div>
+  </div>
+
+  <!-- Products table -->
+  <div id="prodsPanel" class="container section-pad" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div style="font-family:var(--font-head);font-size:1.6rem;color:var(--white);letter-spacing:1px">All Products</div>
+      <input class="fi" type="text" placeholder="Search products…" style="max-width:240px;margin-top:0" id="adminSearch" oninput="renderAdminTable(this.value)"/>
+    </div>
+    <div style="overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.07)">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Unit</th>
+            <th>Price (KSh)</th>
+            <th>Stock</th>
+            <th>Image URL</th>
+            <th style="min-width:120px">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add product -->
+  <div id="addPanel" class="container section-pad" style="display:none;max-width:600px">
+    <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:1.6rem;color:var(--white);letter-spacing:1px;margin-bottom:24px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add New Product
+    </div>
+    <div class="fg"><label class="fi-label">Product Name *</label><input class="fi" type="text" id="nName" placeholder="e.g. 100x50x2mm Steel Section"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="fg"><label class="fi-label">Category *</label>
+        <select class="fi" id="nCat">
+          <option value="steel">Steel &amp; Structural</option>
+          <option value="boards">Boards &amp; Ply</option>
+          <option value="consumables">Welding &amp; Consumables</option>
+          <option value="discs">Cutting &amp; Grinding Discs</option>
+          <option value="fasteners">Fasteners &amp; Fixings</option>
+          <option value="paints">Paints &amp; Coatings</option>
+          <option value="timber">Timber</option>
+          <option value="roofing">Roofing &amp; Mabati</option>
+          <option value="electrical">Electrical &amp; Lighting</option>
+          <option value="gypsum">Gypsum &amp; Plaster</option>
+          <option value="plumbing">Plumbing &amp; Sanitary</option>
+          <option value="flooring">Flooring &amp; Tiles</option>
+          <option value="hardware">Hardware &amp; Accessories</option>
+          <option value="pods">POD Units</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fi-label">Unit *</label><input class="fi" type="text" id="nUnit" placeholder="pcs / ltrs / kg / ft / boxes"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="fg"><label class="fi-label">Price per Unit (KSh) *</label><input class="fi" type="number" id="nPrice" placeholder="0"/></div>
+      <div class="fg"><label class="fi-label">Opening Stock</label><input class="fi" type="number" id="nStock" placeholder="0"/></div>
+    </div>
+    <div class="fg"><label class="fi-label">Image URL (optional)</label><input class="fi" type="text" id="nImg" placeholder="https://example.com/product.jpg"/></div>
+    <div class="fg"><label class="fi-label">Notes / Spec</label><input class="fi" type="text" id="nSpec" placeholder="Optional spec or description"/></div>
+    <button class="btn-p" style="margin-top:8px" onclick="addProduct()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Product
+    </button>
+  </div>
+</div>
+
+<!-- ══ PIN MODAL ══ -->
+<div class="overlay" id="pinOverlay">
+  <div class="pin-box">
+    <div style="font-family:var(--font-head);font-size:1.8rem;color:var(--white);letter-spacing:2px;margin-bottom:4px">ADMIN ACCESS</div>
+    <div style="font-size:.78rem;color:var(--ghost)">Enter your 4-digit PIN to continue</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot" id="d0"></div>
+      <div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div>
+      <div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-err" id="pinErr"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinKey('1')">1</button>
+      <button class="pin-key" onclick="pinKey('2')">2</button>
+      <button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button>
+      <button class="pin-key" onclick="pinKey('5')">5</button>
+      <button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button>
+      <button class="pin-key" onclick="pinKey('8')">8</button>
+      <button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key del" onclick="pinKey('cancel')" style="color:var(--rose)">Cancel</button>
+      <button class="pin-key" onclick="pinKey('0')">0</button>
+      <button class="pin-key del" onclick="pinKey('del')">&#x232B;</button>
+    </div>
+    <div style="font-size:.66rem;color:rgba(255,255,255,.2);margin-top:16px">Default PIN: 1234 — change in code</div>
+  </div>
+</div>
+
+<!-- ══ CART MODAL ══ -->
+<div class="overlay" id="cartOverlay">
+  <div class="modal" style="max-width:480px">
+    <button class="close-x" onclick="closeCart()">&#x2715;</button>
+    <div class="modal-title" style="display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Your Cart
+    </div>
+    <div id="cartItems" style="min-height:60px"></div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-top:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:.82rem;color:var(--ghost)">Subtotal</div>
+        <div style="font-family:var(--font-head);font-size:1.3rem;color:var(--white)" id="cartSub">KSh 0</div>
+      </div>
+      <button class="btn-p" style="width:100%;justify-content:center" onclick="openMpesa()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Proceed to M-Pesa Checkout
+      </button>
+      <button class="btn-o" style="width:100%;margin-top:8px;font-size:.9rem;justify-content:center" onclick="cartToWhatsApp()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Request Quote via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MPESA MODAL ══ -->
+<div class="overlay" id="mpesaOverlay">
+  <div class="modal" style="max-width:360px;text-align:center">
+    <button class="close-x" onclick="document.getElementById('mpesaOverlay').classList.remove('open')">&#x2715;</button>
+    <div style="width:56px;height:56px;border-radius:16px;background:rgba(170,255,0,.1);border:1px solid rgba(170,255,0,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+    </div>
+    <div class="modal-title" style="font-size:1.3rem">M-Pesa STK Push</div>
+    <div class="modal-sub">A payment prompt will be sent to your Safaricom number.</div>
+    <div id="mpesaInput">
+      <input class="fi" type="tel" id="mpesaNum" placeholder="Enter M-Pesa number e.g. 0712345678" style="text-align:center;letter-spacing:2px;margin-bottom:14px"/>
+      <button class="btn-p" style="width:100%;justify-content:center" onclick="doMpesa()">Confirm &amp; Send STK Push</button>
+    </div>
+    <div id="mpesaWait" style="display:none">
+      <div class="mpesa-ring">
+        <div style="font-size:.76rem;color:var(--ghost);margin-bottom:6px">REQUEST SENT TO</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;color:var(--white)" id="mpesaNumDisplay"></div>
+        <div style="color:var(--volt);font-size:.78rem;margin-top:10px">Waiting for PIN confirmation…</div>
+        <div style="font-size:.72rem;color:var(--ghost);margin-top:8px">Check your phone and enter M-Pesa PIN</div>
+      </div>
+    </div>
+    <div id="mpesaDone" style="display:none">
+      <div style="width:56px;height:56px;border-radius:50%;background:rgba(170,255,0,.12);border:1px solid rgba(170,255,0,.3);display:flex;align-items:center;justify-content:center;margin:14px auto">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="font-family:var(--font-head);font-size:1.2rem;color:var(--volt)">PAYMENT CONFIRMED!</div>
+      <div style="font-size:.78rem;color:var(--ghost);margin-top:8px">Order placed. SMS confirmation sent.</div>
+      <div style="margin-top:10px;font-size:.76rem;color:var(--ghost)">Ref: <strong style="color:var(--cyan)" id="mpesaRef"></strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div id="toasts"></div>
+
+<!-- ══════════ JAVASCRIPT ══════════ -->
+<script>
+// ─── CATEGORY SVG ICONS ───
+// Returns a colored SVG string for a given category
+function getCatSVG(cat, size=28, color=null){
+  const c = color || catColor(cat);
+  const svgs = {
+    steel:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="12" width="24" height="4" rx="1" fill="${c}" opacity=".9"/>
+      <rect x="8" y="3" width="4" height="22" rx="1" fill="${c}" opacity=".7"/>
+      <rect x="16" y="3" width="4" height="22" rx="1" fill="${c}" opacity=".7"/>
+    </svg>`,
+    boards:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="5" width="22" height="5" rx="1.5" fill="${c}" opacity=".9"/>
+      <rect x="3" y="12" width="22" height="5" rx="1.5" fill="${c}" opacity=".7"/>
+      <rect x="3" y="19" width="22" height="5" rx="1.5" fill="${c}" opacity=".5"/>
+    </svg>`,
+    consumables:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="3" width="4" height="18" rx="2" fill="${c}" opacity=".8"/>
+      <path d="M8 21 L14 26 L20 21" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+      <path d="M18 6 L22 4 M18 9 L22 7" stroke="${c}" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    </svg>`,
+    discs:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="11" stroke="${c}" stroke-width="2" opacity=".8"/>
+      <circle cx="14" cy="14" r="3" fill="${c}" opacity=".6"/>
+      <line x1="3" y1="14" x2="25" y2="14" stroke="${c}" stroke-width="1" opacity=".3"/>
+      <line x1="14" y1="3" x2="14" y2="25" stroke="${c}" stroke-width="1" opacity=".3"/>
+      <line x1="5.8" y1="5.8" x2="22.2" y2="22.2" stroke="${c}" stroke-width="1" opacity=".3"/>
+    </svg>`,
+    fasteners:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="14,4 22,8 22,13 14,17 6,13 6,8" fill="none" stroke="${c}" stroke-width="2" opacity=".8"/>
+      <rect x="12" y="17" width="4" height="9" rx="1" fill="${c}" opacity=".7"/>
+      <line x1="8" y1="22" x2="20" y2="22" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    </svg>`,
+    paints:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="8" width="12" height="16" rx="2" fill="${c}" opacity=".7"/>
+      <rect x="11" y="4" width="6" height="5" rx="1" fill="${c}" opacity=".5"/>
+      <line x1="12" y1="4" x2="10" y2="2" stroke="${c}" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+      <path d="M8 16 Q14 20 20 16" stroke="white" stroke-width="1" opacity=".2" fill="none"/>
+    </svg>`,
+    timber:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="8" width="24" height="12" rx="2" fill="${c}" opacity=".8"/>
+      <line x1="7" y1="8" x2="7" y2="20" stroke="white" stroke-width="1" opacity=".15"/>
+      <line x1="12" y1="8" x2="12" y2="20" stroke="white" stroke-width="1" opacity=".15"/>
+      <line x1="17" y1="8" x2="17" y2="20" stroke="white" stroke-width="1" opacity=".15"/>
+      <line x1="22" y1="8" x2="22" y2="20" stroke="white" stroke-width="1" opacity=".15"/>
+    </svg>`,
+    roofing:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 14 L14 4 L25 14" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8"/>
+      <path d="M6 14 L6 24 L22 24 L22 14" stroke="${c}" stroke-width="1.5" fill="none" opacity=".7"/>
+      <line x1="10" y1="24" x2="10" y2="17" stroke="${c}" stroke-width="1" opacity=".4"/>
+      <line x1="14" y1="24" x2="14" y2="17" stroke="${c}" stroke-width="1" opacity=".4"/>
+      <line x1="18" y1="24" x2="18" y2="17" stroke="${c}" stroke-width="1" opacity=".4"/>
+    </svg>`,
+    electrical:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 3 L10 15 L14 15 L12 25 L22 11 L17 11 L21 3 Z" fill="${c}" opacity=".85"/>
+    </svg>`,
+    gypsum:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="6" width="22" height="16" rx="2" fill="${c}" opacity=".6"/>
+      <rect x="3" y="6" width="22" height="3" rx="1" fill="${c}" opacity=".9"/>
+      <rect x="3" y="19" width="22" height="3" rx="1" fill="${c}" opacity=".9"/>
+      <line x1="3" y1="12" x2="25" y2="12" stroke="white" stroke-width=".8" opacity=".2"/>
+    </svg>`,
+    plumbing:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 6 L8 12 Q8 16 14 16 Q20 16 20 12 L20 6" stroke="${c}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/>
+      <rect x="6" y="4" width="4" height="3" rx="1" fill="${c}" opacity=".7"/>
+      <rect x="18" y="4" width="4" height="3" rx="1" fill="${c}" opacity=".7"/>
+      <path d="M14 16 L14 22" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <path d="M11 22 Q14 26 17 22" stroke="${c}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+    </svg>`,
+    flooring:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="10" height="10" rx="1.5" fill="${c}" opacity=".8"/>
+      <rect x="15" y="3" width="10" height="10" rx="1.5" fill="${c}" opacity=".6"/>
+      <rect x="3" y="15" width="10" height="10" rx="1.5" fill="${c}" opacity=".6"/>
+      <rect x="15" y="15" width="10" height="10" rx="1.5" fill="${c}" opacity=".8"/>
+    </svg>`,
+    hardware:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="9" stroke="${c}" stroke-width="2" fill="none" opacity=".7"/>
+      <circle cx="14" cy="14" r="4" fill="${c}" opacity=".5"/>
+      <line x1="14" y1="3" x2="14" y2="6" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <line x1="14" y1="22" x2="14" y2="25" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <line x1="3" y1="14" x2="6" y2="14" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <line x1="22" y1="14" x2="25" y2="14" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </svg>`,
+    pods:`<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="12" width="20" height="13" rx="2" fill="${c}" opacity=".7"/>
+      <path d="M4 12 L14 4 L24 12" fill="${c}" opacity=".4" stroke="${c}" stroke-width="1.5"/>
+      <rect x="10" y="17" width="8" height="8" rx="1" fill="${c}" opacity=".3"/>
+      <line x1="14" y1="17" x2="14" y2="25" stroke="${c}" stroke-width="1" opacity=".5"/>
+    </svg>`,
+  };
+  return svgs[cat] || `<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="3" stroke="${c}" stroke-width="2" opacity=".6"/></svg>`;
+}
+
+function catColor(cat){
+  const m={
+    steel:'#00E5FF',boards:'#A78BFA',consumables:'#FF9500',discs:'#FF6B6B',
+    fasteners:'#60A5FA',paints:'#F472B6',timber:'#86EFAC',roofing:'#94A3B8',
+    electrical:'#AAFF00',gypsum:'#C4B5FD',plumbing:'#67E8F9',flooring:'#FCD34D',
+    hardware:'#FDA4AF',pods:'#A3E635'
+  };
+  return m[cat]||'#8892AA';
+}
+
+function catBg(cat){
+  const m={
+    steel:'rgba(0,229,255,.08)',boards:'rgba(167,139,250,.08)',consumables:'rgba(255,149,0,.08)',
+    discs:'rgba(255,107,107,.08)',fasteners:'rgba(96,165,250,.08)',paints:'rgba(244,114,182,.08)',
+    timber:'rgba(134,239,172,.08)',roofing:'rgba(148,163,184,.08)',electrical:'rgba(170,255,0,.08)',
+    gypsum:'rgba(196,181,253,.08)',plumbing:'rgba(103,232,249,.08)',flooring:'rgba(252,211,77,.08)',
+    hardware:'rgba(253,164,175,.08)',pods:'rgba(163,230,53,.08)'
+  };
+  return m[cat]||'rgba(136,146,170,.08)';
+}
+
+// ─── CATEGORY DISPLAY NAMES ───
+const catNames={
+  all:'All',steel:'Steel & Structural',boards:'Boards & Ply',consumables:'Welding & Consumables',
+  discs:'Cutting & Grinding',fasteners:'Fasteners & Fixings',paints:'Paints & Coatings',
+  timber:'Timber',roofing:'Roofing & Mabati',electrical:'Electrical & Lighting',
+  gypsum:'Gypsum & Plaster',plumbing:'Plumbing & Sanitary',flooring:'Flooring & Tiles',
+  hardware:'Hardware & Accessories',pods:'POD Units'
+};
+
+// ─── ADMIN PIN ───
+const ADMIN_PIN = '1234';
+let pinEntry = '';
+
+function showAdminEntry(){
+  pinEntry='';
+  updatePinDots();
+  document.getElementById('pinErr').textContent='';
+  document.getElementById('pinOverlay').classList.add('open');
+}
+function pinKey(k){
+  if(k==='cancel'){document.getElementById('pinOverlay').classList.remove('open');return}
+  if(k==='del'){pinEntry=pinEntry.slice(0,-1);updatePinDots();return}
+  if(pinEntry.length>=4) return;
+  pinEntry+=k;
+  updatePinDots();
+  if(pinEntry.length===4) checkPin();
+}
+function updatePinDots(){
+  for(let i=0;i<4;i++) document.getElementById('d'+i).classList.toggle('filled',i<pinEntry.length);
+}
+function checkPin(){
+  if(pinEntry===ADMIN_PIN){
+    document.getElementById('pinOverlay').classList.remove('open');
+    showAdmin();
+  } else {
+    document.getElementById('pinErr').textContent='Incorrect PIN. Try again.';
+    pinEntry='';
+    setTimeout(()=>{updatePinDots();document.getElementById('pinErr').textContent='';},1200);
+  }
+}
+
+// ─── PAGE SWITCHING ───
+function showAdmin(){
+  document.getElementById('customerSite').style.display='none';
+  document.getElementById('adminPage').style.display='block';
+  adminTab('dash');
+  renderAdminTable('');
+  updateAdminStats();
+}
+function showSite(){
+  document.getElementById('adminPage').style.display='none';
+  document.getElementById('customerSite').style.display='block';
+}
+function adminTab(t){
+  ['dash','prods','add'].forEach(p=>{
+    document.getElementById(p+'Panel').style.display=p===t?'block':'none';
+  });
+  ['Dash','Prods','Add'].forEach(b=>{
+    const el=document.getElementById('tab'+b);
+    if(el) el.classList.toggle('active',b.toLowerCase()===t);
+  });
+}
+
+// ─── PRODUCT DATA ───
+let products = [
+  // STEEL & STRUCTURAL
+  {id:1, name:'100x50x2mm Steel Section', cat:'steel', unit:'pcs', price:5650, stock:28, img:'', spec:'Rectangular Hollow Section'},
+  {id:2, name:'60x40x2mm Steel Section', cat:'steel', unit:'pcs', price:2350, stock:82, img:'', spec:'Rectangular Hollow Section'},
+  {id:3, name:'20x20x2mm Steel Section', cat:'steel', unit:'pcs', price:900, stock:5, img:'', spec:'Square Hollow Section'},
+  {id:4, name:'75x6mm Flat Bar', cat:'steel', unit:'pcs', price:1900, stock:4, img:'', spec:'Mild Steel Flat Bar'},
+  {id:5, name:'50x6mm Flat Bar', cat:'steel', unit:'pcs', price:1450, stock:18, img:'', spec:'Mild Steel Flat Bar'},
+  // BOARDS & PLY
+  {id:6, name:'18mm Marine Plywood', cat:'boards', unit:'pcs', price:2500, stock:29, img:'', spec:'Marine Grade – Full Sheet'},
+  {id:7, name:'15mm Fibre Cement Board', cat:'boards', unit:'pcs', price:9700, stock:11, img:'', spec:'Exterior Grade – Weather Resistant'},
+  {id:8, name:'6mm Fibre Cement Board', cat:'boards', unit:'pcs', price:4200, stock:0, img:'', spec:'Interior / Exterior Use'},
+  // WELDING & CONSUMABLES
+  {id:9, name:'Welding Rods', cat:'consumables', unit:'kg', price:400, stock:34, img:'', spec:'General Purpose Electrode'},
+  {id:10, name:'Mig Wire', cat:'consumables', unit:'rolls', price:6000, stock:38, img:'', spec:'0.8mm / 1.0mm MIG Wire'},
+  {id:11, name:'Mig Wire Liner', cat:'consumables', unit:'pcs', price:600, stock:20, img:'', spec:'Replacement Torch Liner'},
+  {id:12, name:'Contact Tips', cat:'consumables', unit:'boxes', price:400, stock:4, img:'', spec:'MIG Welding Contact Tips'},
+  {id:13, name:'Welding Anti-Clogging Agent', cat:'consumables', unit:'pcs', price:1800, stock:36, img:'', spec:'Anti-Spatter Spray'},
+  // CUTTING & GRINDING DISCS
+  {id:14, name:'Cutting Disc 9"', cat:'discs', unit:'pcs', price:250, stock:15, img:'', spec:'230mm Angle Grinder Disc'},
+  {id:15, name:'Grinding Disc 7"', cat:'discs', unit:'pcs', price:350, stock:15, img:'', spec:'180mm Grinding Disc'},
+  {id:16, name:'Cutting Disc 14"', cat:'discs', unit:'pcs', price:0, stock:9, img:'', spec:'355mm Chop Saw Disc'},
+  {id:17, name:'Cutting Disc 4.5"', cat:'discs', unit:'pcs', price:0, stock:5, img:'', spec:'115mm Angle Grinder Disc'},
+  // FASTENERS & FIXINGS
+  {id:18, name:'Bolts & Nuts', cat:'fasteners', unit:'pcs', price:240, stock:36, img:'', spec:'Assorted Sizes'},
+  {id:19, name:'Rivets', cat:'fasteners', unit:'boxes', price:800, stock:42, img:'', spec:'Pop Rivets – Assorted'},
+  {id:20, name:'Corral Shield Screws', cat:'fasteners', unit:'pcs', price:1500, stock:0, img:'', spec:'Self-Drilling Roofing Screws'},
+  {id:21, name:'Self Drilling Screws', cat:'fasteners', unit:'pcs', price:0, stock:0, img:'', spec:'Metal to Metal'},
+  {id:22, name:'Self Tapping Screws', cat:'fasteners', unit:'boxes', price:1150, stock:1, img:'', spec:'Assorted Self Tappers'},
+  {id:23, name:'Drill Bit 5mm', cat:'fasteners', unit:'pcs', price:200, stock:25, img:'', spec:'HSS Twist Drill Bit'},
+  {id:24, name:'Drill Bit 8mm', cat:'fasteners', unit:'pcs', price:300, stock:8, img:'', spec:'HSS Twist Drill Bit'},
+  {id:25, name:'Drill Bit 12mm', cat:'fasteners', unit:'pcs', price:350, stock:5, img:'', spec:'HSS Twist Drill Bit'},
+  {id:26, name:'Hidges', cat:'fasteners', unit:'pcs', price:450, stock:50, img:'', spec:'Door Hinges'},
+  {id:27, name:'Locks', cat:'fasteners', unit:'pcs', price:8500, stock:50, img:'', spec:'Door Locks'},
+  // PAINTS & COATINGS
+  {id:28, name:'Matt Black Paint', cat:'paints', unit:'ltrs', price:820, stock:16, img:'', spec:'Matt Black – Metal/Wood'},
+  {id:29, name:'Pinotex Wood Stain', cat:'paints', unit:'ltrs', price:840, stock:15, img:'', spec:'Exterior Timber Protection'},
+  {id:30, name:'Duracoat Superfast', cat:'paints', unit:'ltrs', price:600, stock:2, img:'', spec:'Fast Dry Enamel'},
+  {id:31, name:'Duracoat Vinyl Matt', cat:'paints', unit:'ltrs', price:1150, stock:0, img:'', spec:'Interior Matt Emulsion'},
+  {id:32, name:'Gun Metal Undercoat', cat:'paints', unit:'ltrs', price:350, stock:20, img:'', spec:'Anti-Rust Metal Primer'},
+  {id:33, name:'White Spirit', cat:'paints', unit:'ltrs', price:450, stock:40, img:'', spec:'Thinner / Brush Cleaner'},
+  {id:34, name:'Sandpaper P120 (4.5")', cat:'paints', unit:'pcs', price:80, stock:38, img:'', spec:'Fine Grit Sandpaper'},
+  {id:35, name:'Sandpaper P100 (4.5")', cat:'paints', unit:'pcs', price:80, stock:40, img:'', spec:'Medium Grit Sandpaper'},
+  {id:36, name:'Sandpaper P80 (4.5")', cat:'paints', unit:'pcs', price:80, stock:40, img:'', spec:'Coarse Grit Sandpaper'},
+  {id:37, name:'Sandpaper P60 (4.5")', cat:'paints', unit:'pcs', price:80, stock:30, img:'', spec:'Very Coarse Grit'},
+  // TIMBER
+  {id:38, name:'6x1 Timber', cat:'timber', unit:'ft', price:65, stock:0, img:'', spec:'Cypress Timber – 6x1 inch'},
+  {id:39, name:'6x2 Timber', cat:'timber', unit:'ft', price:95, stock:0, img:'', spec:'Cypress Timber – 6x2 inch'},
+  // ROOFING
+  {id:40, name:'Mabati 28g Sheet', cat:'roofing', unit:'pcs', price:750, stock:0, img:'', spec:'Gauge 28 Iron Roofing Sheet'},
+  {id:41, name:'Plain Sheet', cat:'roofing', unit:'mtrs', price:700, stock:0, img:'', spec:'Galvanised Plain Sheet'},
+  // ELECTRICAL & LIGHTING
+  {id:42, name:'Single Electrical Box', cat:'electrical', unit:'pcs', price:50, stock:48, img:'', spec:'Conduit Flush Box'},
+  {id:43, name:'Double Socket Outlet', cat:'electrical', unit:'pcs', price:75, stock:110, img:'', spec:'13A Double Socket'},
+  {id:44, name:'Down Lights', cat:'electrical', unit:'pcs', price:600, stock:2, img:'', spec:'Recessed LED Downlight'},
+  {id:45, name:'Outdoor Lights', cat:'electrical', unit:'pcs', price:1800, stock:0, img:'', spec:'Exterior Wall Light'},
+  {id:46, name:'Outdoor Sockets', cat:'electrical', unit:'pcs', price:1600, stock:10, img:'', spec:'Weatherproof Socket'},
+  {id:47, name:'50L Hot Water System', cat:'electrical', unit:'pcs', price:23000, stock:0, img:'', spec:'Electric Geyser 50 Litre'},
+  {id:48, name:'AVS (Voltage Stabiliser)', cat:'electrical', unit:'pcs', price:3500, stock:0, img:'', spec:'Automatic Voltage Stabiliser'},
+  {id:49, name:'8-Way Consumer Unit', cat:'electrical', unit:'pcs', price:3500, stock:2, img:'', spec:'Distribution Board 8-Way'},
+  {id:50, name:'Earth Rods', cat:'electrical', unit:'pcs', price:1500, stock:3, img:'', spec:'Copper Clad Earth Rod'},
+  {id:51, name:'Conduit Pipes', cat:'electrical', unit:'pcs', price:150, stock:93, img:'', spec:'20mm PVC Conduit'},
+  {id:52, name:'4-Way Conduit Box', cat:'electrical', unit:'pcs', price:30, stock:45, img:'', spec:'4-Way Junction Box'},
+  {id:53, name:'Conduit Bends', cat:'electrical', unit:'pcs', price:20, stock:75, img:'', spec:'20mm PVC Conduit Bend'},
+  {id:54, name:'Coupler Joints', cat:'electrical', unit:'pcs', price:15, stock:95, img:'', spec:'Conduit Coupler 20mm'},
+  // GYPSUM & PLASTER
+  {id:55, name:'Gypsum Board 9mm', cat:'gypsum', unit:'pcs', price:850, stock:6, img:'', spec:'Standard Gypsum Board 2.4m'},
+  {id:56, name:'Gypsum Board 12mm', cat:'gypsum', unit:'pcs', price:1350, stock:12, img:'', spec:'Standard Gypsum Board 2.4m'},
+  {id:57, name:'Moisture Proof Gypsum Board', cat:'gypsum', unit:'pcs', price:1500, stock:2, img:'', spec:'Green Board – Wet Areas'},
+  {id:58, name:'Gypsum Filler', cat:'gypsum', unit:'bags', price:1800, stock:5, img:'', spec:'Joint Filler / Finishing'},
+  // PLUMBING & SANITARY
+  {id:59, name:'Kitchen Sink', cat:'plumbing', unit:'pcs', price:11000, stock:13, img:'', spec:'Stainless Steel Kitchen Sink'},
+  {id:60, name:'Short Neck Vanity Taps', cat:'plumbing', unit:'pcs', price:6500, stock:8, img:'', spec:'Bathroom Vanity Tap'},
+  {id:61, name:'Kitchen Faucets', cat:'plumbing', unit:'pcs', price:12000, stock:8, img:'', spec:'Mixer Kitchen Faucet'},
+  {id:62, name:'Shower Partition', cat:'plumbing', unit:'pcs', price:16500, stock:4, img:'', spec:'Glass Shower Partition'},
+  {id:63, name:'Silicone Black', cat:'plumbing', unit:'pcs', price:350, stock:7, img:'', spec:'Sanitary Silicone Sealant'},
+  {id:64, name:'Sausage Silicone', cat:'plumbing', unit:'pcs', price:1200, stock:2, img:'', spec:'Silicone Sausage Pack'},
+  {id:65, name:'Silicone Clear', cat:'plumbing', unit:'pcs', price:350, stock:2, img:'', spec:'Clear Silicone Sealant'},
+  {id:66, name:'Soap Corners', cat:'plumbing', unit:'pcs', price:1600, stock:8, img:'', spec:'Bathroom Corner Soap Holder'},
+  {id:67, name:'Face Towel Holders', cat:'plumbing', unit:'pcs', price:2000, stock:10, img:'', spec:'Bathroom Towel Rail'},
+  {id:68, name:'Waste Pipes', cat:'plumbing', unit:'pcs', price:350, stock:6, img:'', spec:'32mm Waste Pipe'},
+  {id:69, name:'Tangit PVC Cement', cat:'plumbing', unit:'pcs', price:900, stock:1, img:'', spec:'PVC Pipe Solvent Cement'},
+  // FLOORING & TILES
+  {id:70, name:'SPC Flooring', cat:'flooring', unit:'boxes', price:3500, stock:43, img:'', spec:'Stone Plastic Composite – Click'},
+  {id:71, name:'Floor Tiles', cat:'flooring', unit:'boxes', price:600, stock:26, img:'', spec:'Ceramic Floor Tiles'},
+  {id:72, name:'Skirting', cat:'flooring', unit:'pcs', price:170, stock:14, img:'', spec:'Tile / PVC Skirting'},
+  // HARDWARE & ACCESSORIES
+  {id:73, name:'PU Foam', cat:'hardware', unit:'pcs', price:1300, stock:4, img:'', spec:'Expanding Polyurethane Foam'},
+  {id:74, name:'Internal Doors', cat:'hardware', unit:'pcs', price:15000, stock:50, img:'', spec:'Flush Interior Door'},
+  // PODS
+  {id:75, name:'POD CONFERENCE – Wall Set', cat:'pods', unit:'set', price:1362342, stock:1, img:'', spec:'Full Conference POD Wall Package'},
+  {id:76, name:'POD TWO Compact – Wall Set', cat:'pods', unit:'set', price:1954900, stock:1, img:'', spec:'Full Compact POD Wall Package'},
+  {id:77, name:'POD Accessories Set', cat:'pods', unit:'set', price:1200000, stock:1, img:'', spec:'Complete POD Accessories Package'},
+];
+let nextId = 78;
+
+// ─── CART ───
+let cart = [];
+
+// ─── STOCK DISPLAY ───
+// Customer view: always "In Stock" — no numbers shown
+function getStock(p){
+  if(p.stock===0) return {label:'In Stock',cls:'in-stock'};  // still show as available to customer
+  return {label:'In Stock',cls:'in-stock'};
+}
+
+// Admin-only accurate stock label
+function getStockAdmin(p){
+  if(p.stock===0) return {label:'OUT',color:'var(--rose)'};
+  if(p.stock<=5) return {label:'LOW',color:'var(--amber)'};
+  return {label:'OK',color:'var(--volt)'};
+}
+
+// ─── CATEGORY GRID ───
+function buildCatGrid(){
+  const cats=['steel','boards','consumables','discs','fasteners','paints','timber','roofing','electrical','gypsum','plumbing','flooring','hardware','pods'];
+  const special={electrical:true,pods:true};
+  document.getElementById('catGrid').innerHTML = cats.map(cat=>`
+    <div class="cat-card${special[cat]?' '+(cat==='electrical'?'style="border-color:rgba(0,229,255,.2)"':'style="border-color:rgba(170,255,0,.2)"'):''}
+    " onclick="filterProds('${cat}')">
+      <div class="cat-icon">${getCatSVG(cat,28)}</div>
+      <div class="cat-name">${catNames[cat]||cat}</div>
+    </div>`).join('');
+}
+
+// ─── RENDER PRODUCTS ───
+let currentCat = 'all';
+
+function renderProducts(list){
+  const grid = document.getElementById('prodGrid');
+  const noR  = document.getElementById('noResults');
+  if(!list||list.length===0){grid.innerHTML='';noR.style.display='block';return}
+  noR.style.display='none';
+  const color = cat => catColor(cat);
+  const bg    = cat => catBg(cat);
+  grid.innerHTML = list.map(p=>{
+    const s = getStock(p);
+    const priceStr = p.price>0 ? `KSh ${p.price.toLocaleString()}` : 'POA';
+    const thumbContent = p.img
+      ? `<img src="${p.img}" alt="${p.name}" style="width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.1)">`
+      : `<div class="prod-thumb-inner" style="background:${bg(p.cat)};border-color:${color(p.cat)}22;">${getCatSVG(p.cat,36)}</div>`;
+    return `
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:radial-gradient(ellipse at center,${bg(p.cat)},transparent 80%)">
+        <div class="prod-thumb-glow"></div>
+        ${thumbContent}
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${catNames[p.cat]||p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div style="font-size:.68rem;color:var(--ghost);margin-bottom:6px">${p.spec||''}</div>
+        <span class="prod-stock ${s.cls}">
+          <svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+          ${s.label}
+        </span>
+        <div style="margin-top:8px">
+          <span class="prod-price">${priceStr}</span>
+          ${p.price>0?`<span class="prod-unit"> / ${p.unit}</span>`:''}
+        </div>
+        ${p.price>0
+          ? `<button class="add-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>`
+          : `<button class="add-btn" style="background:rgba(255,149,0,.15);border:1px solid rgba(255,149,0,.3);color:var(--amber)" onclick="quoteProduct('${p.name.replace(/'/g,"\\'")}')">Request Price</button>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterProds(cat){
+  currentCat = cat;
+  document.querySelectorAll('.flt-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  const list = cat==='all' ? products : products.filter(p=>p.cat===cat);
+  renderProducts(list);
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function doSearch(q){
+  const v = q.toLowerCase().trim();
+  if(!v){renderProducts(products);return}
+  renderProducts(products.filter(p=>p.name.toLowerCase().includes(v)||p.cat.includes(v)||(p.spec&&p.spec.toLowerCase().includes(v))));
+  if(v.length>1) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+// Build filter buttons
+function buildFilterBtns(){
+  const cats=['all','steel','boards','consumables','discs','fasteners','paints','timber','roofing','electrical','gypsum','plumbing','flooring','hardware','pods'];
+  document.getElementById('fltBar').innerHTML = cats.map(c=>`<button class="flt-btn${c==='all'?' active':''}" data-cat="${c}" onclick="filterProds('${c}')">${catNames[c]||c}</button>`).join('');
+}
+
+// ─── CART ───
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({id,name:p.name,price:p.price,cat:p.cat,img:p.img,unit:p.unit,qty:1});
+  updateCartBadge();
+  toast(`${p.name} added to cart`,'cyan');
+}
+
+function quoteProduct(name){
+  document.getElementById('waProducts').value = name + ' x ';
+  document.getElementById('emProducts').value = name + ' x ';
+  document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+  toast('Fill in quantity and send your quote request!','amber');
+}
+
+function updateCartBadge(){
+  document.getElementById('cBadge').textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('open')}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
+
+function renderCart(){
+  const el = document.getElementById('cartItems');
+  if(cart.length===0){
+    el.innerHTML=`<div style="text-align:center;padding:36px;color:var(--ghost);font-size:.82rem">
+      Your cart is empty.<br/>
+      <a href="#products" onclick="closeCart()" style="color:var(--cyan)">Browse products →</a>
+    </div>`;
+    document.getElementById('cartSub').textContent='KSh 0';
+    return;
+  }
+  let total=0;
+  el.innerHTML = cart.map((item,i)=>{
+    total+=item.price*item.qty;
+    const iconContent = item.img
+      ? `<img src="${item.img}" style="width:100%;height:100%;object-fit:cover;border-radius:7px">`
+      : getCatSVG(item.cat,18);
+    return `<div class="cart-item">
+      <div class="ci-icon" style="background:${catBg(item.cat)};border-color:${catColor(item.cat)}22">${iconContent}</div>
+      <div style="flex:1">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">KSh ${item.price.toLocaleString()} / ${item.unit}</div>
+      </div>
+      <div class="qty-c">
+        <button class="qb" onclick="chgQty(${i},-1)">&#8722;</button>
+        <span style="font-family:var(--font-head);font-size:.9rem;color:var(--white);min-width:20px;text-align:center">${item.qty}</span>
+        <button class="qb" onclick="chgQty(${i},1)">&#43;</button>
+      </div>
+      <button onclick="rmCart(${i})" style="background:none;border:none;color:var(--ghost);cursor:pointer;padding:4px;font-size:.9rem;line-height:1" onmouseover="this.style.color='var(--rose)'" onmouseout="this.style.color='var(--ghost)'">&#x2715;</button>
+    </div>`;
+  }).join('');
+  document.getElementById('cartSub').textContent=`KSh ${total.toLocaleString()}`;
+}
+
+function chgQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartBadge();renderCart()}
+function rmCart(i){cart.splice(i,1);updateCartBadge();renderCart()}
+
+// ─── QUOTE / CONTACT ───
+function sendWhatsApp(){
+  const name=document.getElementById('waName').value.trim();
+  const phone=document.getElementById('waPhone').value.trim();
+  const prods=document.getElementById('waProducts').value.trim();
+  const loc=document.getElementById('waLocation').value.trim();
+  if(!name||!prods){toast('Please fill in your name and products needed','rose');return}
+  const msg=encodeURIComponent(
+    `Hello BriKam Solutions! 👋\n\n`+
+    `*Name:* ${name}\n`+
+    `*Phone:* ${phone||'N/A'}\n`+
+    `*Products Needed:*\n${prods}\n`+
+    (loc?`*Delivery Location:* ${loc}\n`:'')+
+    `\nPlease send me a quote. Thank you!`
+  );
+  window.open(`https://wa.me/254114892248?text=${msg}`,'_blank');
+  toast('Opening WhatsApp…','cyan');
+}
+
+function sendEmail(){
+  const name=document.getElementById('emName').value.trim();
+  const email=document.getElementById('emEmail').value.trim();
+  const phone=document.getElementById('emPhone').value.trim();
+  const prods=document.getElementById('emProducts').value.trim();
+  const timeline=document.getElementById('emTimeline').value.trim();
+  if(!name||!email||!prods){toast('Please fill name, email and products needed','rose');return}
+  const subj=encodeURIComponent(`Quote Request from ${name}`);
+  const body=encodeURIComponent(
+    `Hello BriKam Solutions,\n\n`+
+    `I would like to request a quotation for the following:\n\n`+
+    `Name: ${name}\nPhone: ${phone||'N/A'}\n\nProducts Needed:\n${prods}\n`+
+    (timeline?`\nTimeline: ${timeline}\n`:'')+
+    `\nKindly send me a detailed quote at your earliest convenience.\n\nThank you,\n${name}`
+  );
+  window.open(`mailto:brihhyahn1@gmail.com?subject=${subj}&body=${body}`);
+  toast('Opening email client…','cyan');
+}
+
+function cartToWhatsApp(){
+  if(cart.length===0){toast('Cart is empty','rose');return}
+  const items=cart.map(i=>`• ${i.name} x${i.qty} (KSh ${(i.price*i.qty).toLocaleString()})`).join('\n');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const msg=encodeURIComponent(
+    `Hello BriKam Solutions! 🛒\n\n*Quote Request from Cart:*\n\n${items}\n\n*Total: KSh ${total.toLocaleString()}*\n\nPlease confirm availability and send invoice. Thank you!`
+  );
+  closeCart();
+  window.open(`https://wa.me/254114892248?text=${msg}`,'_blank');
+}
+
+// ─── MPESA ───
+function openMpesa(){closeCart();document.getElementById('mpesaOverlay').classList.add('open')}
+function doMpesa(){
+  const num=document.getElementById('mpesaNum').value.trim();
+  if(!num){toast('Enter M-Pesa number','rose');return}
+  document.getElementById('mpesaNumDisplay').textContent=num;
+  document.getElementById('mpesaInput').style.display='none';
+  document.getElementById('mpesaWait').style.display='block';
+  setTimeout(()=>{
+    document.getElementById('mpesaWait').style.display='none';
+    document.getElementById('mpesaDone').style.display='block';
+    document.getElementById('mpesaRef').textContent='BRK'+Math.random().toString(36).substr(2,8).toUpperCase();
+    cart=[];updateCartBadge();
+  },3000);
+}
+
+// ─── ADMIN TABLE ───
+function renderAdminTable(search){
+  const q=(search||'').toLowerCase();
+  const list=products.filter(p=>!q||p.name.toLowerCase().includes(q)||p.cat.includes(q));
+  const s = getStockAdmin;
+  document.getElementById('adminTbody').innerHTML=list.map(p=>{
+    const st=s(p);
+    const thumbHtml = p.img
+      ? `<img class="admin-img-preview" src="${p.img}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        +`<div class="admin-thumb" style="display:none;background:${catBg(p.cat)}">${getCatSVG(p.cat,20)}</div>`
+      : `<div class="admin-thumb" style="background:${catBg(p.cat)}">${getCatSVG(p.cat,20)}</div>`;
+    return `
+    <tr>
+      <td style="width:52px">${thumbHtml}</td>
+      <td><input class="edit-field" value="${p.name.replace(/"/g,'&quot;')}" onchange="updateProd(${p.id},'name',this.value)" style="min-width:160px"/></td>
+      <td>
+        <select class="edit-field" onchange="updateProd(${p.id},'cat',this.value)">
+          ${['steel','boards','consumables','discs','fasteners','paints','timber','roofing','electrical','gypsum','plumbing','flooring','hardware','pods']
+            .map(c=>`<option value="${c}"${p.cat===c?' selected':''}>${catNames[c]||c}</option>`).join('')}
+        </select>
+      </td>
+      <td><input class="edit-field" value="${p.unit}" onchange="updateProd(${p.id},'unit',this.value)" style="width:70px"/></td>
+      <td><input class="edit-field" type="number" value="${p.price}" onchange="updateProd(${p.id},'price',+this.value)" style="width:90px"/></td>
+      <td>
+        <input class="edit-field" type="number" value="${p.stock}" onchange="updateProd(${p.id},'stock',+this.value)" style="width:70px"/>
+        <span style="font-size:.68rem;color:${st.color};margin-left:4px">${st.label}</span>
+      </td>
+      <td><input class="edit-field" value="${(p.img||'').replace(/"/g,'&quot;')}" onchange="updateProd(${p.id},'img',this.value);renderAdminTable(document.getElementById('adminSearch').value)" placeholder="https://…" style="min-width:130px"/></td>
+      <td style="display:flex;gap:6px;align-items:center">
+        <button class="save-row-btn" onclick="saveProduct(${p.id})">&#10003; Save</button>
+        <button class="del-row-btn" onclick="deleteProduct(${p.id})">&#10005;</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updateProd(id,field,val){
+  const p=products.find(x=>x.id===id);
+  if(p) p[field]=val;
+}
+
+function saveProduct(id){
+  renderProducts(currentCat==='all'?products:products.filter(p=>p.cat===currentCat));
+  updateAdminStats();
+  renderAdminTable(document.getElementById('adminSearch').value);
+  toast('Product saved','volt');
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this product?')) return;
+  products=products.filter(p=>p.id!==id);
+  renderAdminTable(document.getElementById('adminSearch').value);
+  renderProducts(products);
+  updateAdminStats();
+  toast('Product deleted','rose');
+}
+
+function addProduct(){
+  const name=document.getElementById('nName').value.trim();
+  const cat=document.getElementById('nCat').value;
+  const unit=document.getElementById('nUnit').value.trim();
+  const price=+document.getElementById('nPrice').value||0;
+  const stock=+document.getElementById('nStock').value||0;
+  const img=document.getElementById('nImg').value.trim();
+  const spec=document.getElementById('nSpec').value.trim();
+  if(!name||!unit){toast('Name and Unit are required','rose');return}
+  products.push({id:nextId++,name,cat,unit,price,stock,img,spec});
+  ['nName','nPrice','nStock','nImg','nSpec'].forEach(id=>document.getElementById(id).value='');
+  renderProducts(products);
+  updateAdminStats();
+  adminTab('prods');
+  renderAdminTable('');
+  toast('Product added!','volt');
+}
+
+function updateAdminStats(){
+  const total=products.length;
+  const inS=products.filter(p=>p.stock>5).length;
+  const lowS=products.filter(p=>p.stock>0&&p.stock<=5).length;
+  const outS=products.filter(p=>p.stock===0).length;
+  const val=products.reduce((s,p)=>s+(p.price*p.stock),0);
+  document.getElementById('aStat1').textContent=total;
+  document.getElementById('aStat2').textContent=inS;
+  document.getElementById('aStat3').textContent=lowS;
+  document.getElementById('aStat4').textContent=outS;
+  document.getElementById('aStat5').textContent='KSh '+val.toLocaleString();
+  document.getElementById('statProducts').textContent=total;
+  // alerts
+  const alerts=products.filter(p=>p.stock<=5);
+  document.getElementById('alertsList').innerHTML=alerts.length===0
+    ? `<div style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ghost)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        All good — no stock alerts
+      </div>`
+    : alerts.map(p=>`
+      <div style="display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="admin-thumb" style="background:${catBg(p.cat)}">${getCatSVG(p.cat,20)}</div>
+          <div>
+            <div style="font-size:.82rem;font-weight:600;color:var(--white)">${p.name}</div>
+            <div style="font-size:.7rem;color:var(--ghost)">${catNames[p.cat]||p.cat} · ${p.unit}</div>
+          </div>
+        </div>
+        <span class="prod-stock ${p.stock===0?'out-stock':'low-stock'}">${p.stock===0?'Out of Stock':'Only '+p.stock+' left'}</span>
+      </div>`).join('');
+}
+
+// ─── MOBILE MENU ───
+function toggleMob(){
+  document.getElementById('mob-menu').classList.toggle('open');
+  document.getElementById('mob-bd').style.display=document.getElementById('mob-menu').classList.contains('open')?'block':'none';
+}
+function closeMob(){
+  document.getElementById('mob-menu').classList.remove('open');
+  document.getElementById('mob-bd').style.display='none';
+}
+
+// close overlays on backdrop click
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+// navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.background=scrollY>40?'rgba(2,0,8,.97)':'rgba(2,0,8,.88)';
+});
+
+// ─── TOAST ───
+function toast(msg,type='cyan'){
+  const icons={cyan:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>',volt:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>',amber:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',rose:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'};
+  const colors={cyan:'rgba(0,229,255,.3)',volt:'rgba(170,255,0,.3)',amber:'rgba(255,149,0,.3)',rose:'rgba(255,45,107,.3)'};
+  const t=document.createElement('div');
+  t.className='toast';
+  t.style.borderColor=colors[type]||colors.cyan;
+  t.style.color=type==='rose'?'var(--rose)':type==='amber'?'var(--amber)':type==='volt'?'var(--volt)':'var(--cyan)';
+  t.innerHTML=(icons[type]||icons.cyan)+`<span style="color:var(--white)">${msg}</span>`;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(110%)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300)},3000);
+}
+
+// ─── INIT ───
+buildCatGrid();
+buildFilterBtns();
+renderProducts(products);
+updateAdminStats();
+</script>
+</body>
+</html>
